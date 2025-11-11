@@ -1,0 +1,334 @@
+<!-- ===== MAIN APP (Hidden until login) ===== -->
+<div id="app">
+  <!-- Sidebar (unchanged) -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-newspaper"></i> <span>NewsHub</span></h2>
+    </div>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="#contact"><i class="fas fa-phone"></i> Contact Us</a></li>
+        <li><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>&copy; 2026 NewsHub</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- HOME (News Page - Default) -->
+    <section id="home" class="section active-section">
+      <!-- ... existing content ... -->
+      <!-- ENTERTAINMENT NEWS -->
+      <div class="news-grid" id="entertainment-news">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1508244108362-a359c5b6d4a0?auto=format&fit=crop&w=600&h=400&q=80" alt="Movie Premiere" />
+          <div class="card-content">
+            <span class="category entertainment">Entertainment</span>
+            <h3>Hollywood Honors Legends at Global Film Awards</h3>
+            <p>Celebrities gather in LA for star-studded ceremony celebrating cinematic excellence...</p>
+            <a href="#article-entertainment-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d16248e44?auto=format&fit=crop&w=600&h=400&q=80" alt="Music Festival" />
+          <div class="card-content">
+            <span class="category entertainment">Entertainment</span>
+            <h3>Afrobeat Festival Draws 50,000 Fans in Lagos</h3>
+            <p>Burna Boy, Wizkid, and Tems headline historic 3-day celebration of African sound...</p>
+            <a href="#article-entertainment-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=600&h=400&q=80" alt="TV Show" />
+          <div class="card-content">
+            <span class="category entertainment">Entertainment</span>
+            <h3>“Sahara Nights” Breaks Streaming Records</h3>
+            <p>New pan-African drama series becomes most-watched show on GlobalTV this month...</p>
+            <a href="#article-entertainment-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- AFRICA NEWS -->
+      <div class="news-grid" id="africa-news" style="display: none;">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1518328410175-ba3d5b60a098?auto=format&fit=crop&w=600&h=400&q=80" alt="Nairobi Skyline" />
+          <div class="card-content">
+            <span class="category africa">African Cities</span>
+            <h3>Nairobi Unveils Smart Traffic System</h3>
+            <p>AI-powered lights cut commute times by 30% in Kenya’s capital...</p>
+            <a href="#article-africa-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="kigali.png" alt="Kigali" />
+          <div class="card-content">  
+            <span class="category africa">African Cities</span>
+            <h3>Kigali Named Cleanest City in Africa — Again</h3>
+            <p>Rwanda’s capital wins 8th consecutive “Clean City” award for sustainability...</p>
+            <a href="#article-africa-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1569428028796-fd5c0a90a0f1?auto=format&fit=crop&w=600&h=400&q=80" alt="Cape Town" />
+          <div class="card-content">
+            <span class="category africa">African Cities</span>
+            <h3>Cape Town Launches Green Energy Corridor</h3>
+            <p>Solar-powered buses and wind farms to power 40% of city by 2030...</p>
+            <a href="#article-africa-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- MILITARY NEWS -->
+      <div class="news-grid" id="military-news" style="display: none;">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1581092918056-1a7c3b5a3e3a?auto=format&fit=crop&w=600&h=400&q=80" alt="Drone Tech" />
+          <div class="card-content">
+            <span class="category military">Military</span>
+            <h3>African Union Deploys Drone Surveillance in Sahel</h3>
+            <p>New initiative aims to combat extremism with real-time aerial intelligence...</p>
+            <a href="#article-military-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1527515637371-0a34e6d72f3c?auto=format&fit=crop&w=600&h=400&q=80" alt="Naval Exercise" />
+          <div class="card-content">
+            <span class="category military">Military</span>
+            <h3>Joint Naval Exercise Begins Off West African Coast</h3>
+            <p>12 nations participate in maritime security drills to protect shipping lanes...</p>
+            <a href="#article-military-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1597315323631-6da8c6c3c85b?auto=format&fit=crop&w=600&h=400&q=80" alt="Peacekeepers" />
+          <div class="card-content">
+            <span class="category military">Military</span>
+            <h3>UN Peacekeepers Receive New Mandate in Eastern DRC</h3>
+            <p>Expanded role includes civilian protection and infrastructure support...</p>
+            <a href="#article-military-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="app-footer">
+        <p>© 2025 NewsHub • Verified. Trusted. Independent.</p>
+      </div>
+    </section>
+
+    <!-- ===== ARTICLE DETAIL PAGES ===== -->
+    <!-- Entertainment Article 1 -->
+    <section id="article-entertainment-1" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Hollywood Honors Legends at Global Film Awards</h1>
+        <p><span class="category entertainment">Entertainment</span> • Nov 5, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1508244108362-a359c5b6d4a0?auto=format&fit=crop&w=1200&h=600&q=85" alt="Movie Premiere" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>The 78th Annual Global Film Awards lit up the Dolby Theatre in Los Angeles last night, honoring cinematic legends and breakthrough talents alike.</p>
+        <p>Meryl Streep received the Lifetime Achievement Award, calling for “truth in storytelling” in an emotionally resonant speech that brought the audience to its feet.</p>
+        <p>Best Picture went to <em>“Echoes of Silence”</em>, a poignant drama about post-war reconciliation in the Balkans — marking the first time an Eastern European production has won the top prize.</p>
+        <p>The ceremony also spotlighted sustainability efforts, with all red-carpet outfits made from recycled materials and carbon-neutral production practices.</p>
+        <p>“Tonight reminds us that film isn’t just entertainment — it’s a mirror, a healer, and a bridge,” said host Trevor Noah.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Entertainment Article 2 -->
+    <section id="article-entertainment-2" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Afrobeat Festival Draws 50,000 Fans in Lagos</h1>
+        <p><span class="category entertainment">Entertainment</span> • Nov 3, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d16248e44?auto=format&fit=crop&w=1200&h=600&q=85" alt="Music Festival" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>Lagos’ Tafawa Balewa Square transformed into a pulsating hub of rhythm and color as the 5th Annual Afrobeat Unity Festival kicked off — drawing over 50,000 fans from 32 countries.</p>
+        <p>Headliners Burna Boy, Wizkid, and Tems delivered electrifying back-to-back sets, culminating in an unprecedented 20-minute collaborative jam that fans are already calling “historic.”</p>
+        <p>The festival featured 4 stages, 80+ artists, and pop-up markets showcasing African fashion, tech startups, and culinary innovation — including the debut of plant-based suya stalls.</p>
+        <p>Organizers announced proceeds will fund music education programs in underserved communities across West Africa.</p>
+        <p>“Afrobeats is no longer just a genre — it’s a global movement rooted in joy, resilience, and identity,” said festival director Amina Diallo.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Entertainment Article 3 -->
+    <section id="article-entertainment-3" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>“Sahara Nights” Breaks Streaming Records</h1>
+        <p><span class="category entertainment">Entertainment</span> • Nov 7, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&h=600&q=85" alt="TV Show" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>GlobalTV’s original series <em>“Sahara Nights”</em> has shattered platform records, amassing 18 million views in its first 72 hours — the highest debut for any non-English show in the service’s history.</p>
+        <p>Set across Timbuktu, Marrakech, and Nouakchott, the 8-episode drama follows three women navigating love, tradition, and ambition in a rapidly changing North Africa. Filmed in Tamazight, Arabic, and French with subtitles in 27 languages.</p>
+        <p>Critics praise its “authentic storytelling and lush cinematography,” with <em>The Guardian</em> calling it “a masterclass in transnational narrative.”</p>
+        <p>Lead actress Fatima El-Maati (nominated for Best Actress at Cannes 2025) said: “This is not ‘exotic’ Africa — it’s real, complex, and ours.”</p>
+        <p>Season 2 has already been greenlit, with filming to begin in early 2026.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Africa Article 1 -->
+    <section id="article-africa-1" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Nairobi Unveils Smart Traffic System</h1>
+        <p><span class="category africa">African Cities</span> • Nov 4, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1518328410175-ba3d5b60a098?auto=format&fit=crop&w=1200&h=600&q=85" alt="Nairobi Skyline" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>Nairobi has launched Africa’s most advanced AI-powered traffic management system, reducing average commute times by 30% in its first week of operation.</p>
+        <p>Developed by Kenyan startup <strong>FlowTech</strong> in partnership with the Nairobi Metropolitan Services, the system uses real-time data from 1,200 sensors, CCTV feeds, and mobile GPS to dynamically adjust signal timings.</p>
+        <p>Drivers report smoother flow on key corridors like Mombasa Road and Waiyaki Way, with bus rapid transit (BRT) vehicles now getting priority at intersections.</p>
+        <p>The system also predicts congestion hotspots and alerts commuters via SMS and a new city app — available in English, Swahili, and Kikuyu.</p>
+        <p>“This isn’t just about speed — it’s about equity. Commuters spending 4 hours daily can now reclaim time with family,” said Transport CS Davis Chirchir.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Africa Article 2 -->
+    <section id="article-africa-2" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Kigali Named Cleanest City in Africa — Again</h1>
+        <p><span class="category africa">African Cities</span> • Nov 2, 2025</p>
+      </div>
+      <img src="./OIP.jpg" alt="Kigali" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>Rwanda’s capital, Kigali, has claimed its 8th consecutive title as Africa’s Cleanest City — a feat unmatched on the continent — in the annual <em>African Urban Sustainability Index</em>.</p>
+        <p>The recognition cites Kigali’s rigorous waste segregation policies, plastic ban enforcement, monthly community clean-up days (<em>Umuganda</em>), and investment in solar-powered public bins.</p>
+        <p>New initiatives include drone-based litter monitoring in informal settlements and a rewards app where residents earn mobile data for recycling.</p>
+        <p>Mayor Pudence Uwizeye noted: “Cleanliness is culture, not policy. It’s woven into our post-genocide rebirth — a daily act of dignity and hope.”</p>
+        <p>Visitors often remark on spotless streets, absence of open drains, and lush green medians — a stark contrast to many megacities.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Africa Article 3 -->
+    <section id="article-africa-3" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Cape Town Launches Green Energy Corridor</h1>
+        <p><span class="category africa">African Cities</span> • Nov 6, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1569428028796-fd5c0a90a0f1?auto=format&fit=crop&w=1200&h=600&q=85" alt="Cape Town" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>Cape Town has activated its ambitious Green Energy Corridor — a 45km stretch from the CBD to Khayelitsha powered entirely by renewable sources.</p>
+        <p>The corridor features:  
+        ✅ 120 electric buses with solar canopies at stops  
+        ✅ 3 wind-solar hybrid microgrids  
+        ✅ LED streetlights with motion sensors  
+        ✅ EV charging stations every 2km</p>
+        <p>The project, funded by the Green Climate Fund and local green bonds, aims to cut 22,000 tons of CO₂ annually and create 1,200 green jobs.</p>
+        <p>“This proves sustainability and inclusion go hand-in-hand,” said Mayor Geordin Hill-Lewis. “No community is left behind.”</p>
+        <p>By 2030, 40% of Cape Town’s municipal operations will run on renewables — up from 12% in 2024.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Military Article 1 -->
+    <section id="article-military-1" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>African Union Deploys Drone Surveillance in Sahel</h1>
+        <p><span class="category military">Military</span> • Nov 5, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1581092918056-1a7c3b5a3e3a?auto=format&fit=crop&w=1200&h=600&q=85" alt="Drone Tech" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>The African Union has launched <strong>Operation Sentinel Eye</strong> — a continent-led drone surveillance initiative across Mali, Burkina Faso, and Niger to counter extremist threats.</p>
+        <p>Equipped with long-range, solar-powered UAVs capable of 72-hour flights, the system provides real-time intelligence to joint task forces — reducing response time from hours to minutes.</p>
+        <p>Data is processed locally in Bamako and Ouagadougou to ensure sovereignty and prevent foreign overreach. All imagery undergoes strict civilian-protection review.</p>
+        <p>The AU emphasized this is a *non-combat* mission: “Our goal is prevention, not escalation — protecting lives, markets, and schools,” said Peace & Security Commissioner Bankole Adeoye.</p>
+        <p>Local communities participate via anonymous tip lines integrated into the drone command network — fostering trust and shared security.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Military Article 2 -->
+    <section id="article-military-2" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>Joint Naval Exercise Begins Off West African Coast</h1>
+        <p><span class="category military">Military</span> • Nov 6, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1527515637371-0a34e6d72f3c?auto=format&fit=crop&w=1200&h=600&q=85" alt="Naval Exercise" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>Twelve nations — including Nigeria, Ghana, Senegal, the US, France, and Brazil — have commenced <em>Exercise Ocean Shield 2025</em>, the largest maritime security drill in West African history.</p>
+        <p>Over 30 vessels and 2,500 personnel are participating in anti-piracy, search-and-rescue, and illegal fishing interdiction scenarios across 500,000 sq km of Atlantic waters.</p>
+        <p>A key innovation: an AI-powered “Fusion Center” in Dakar fuses radar, satellite, and AIS data to track suspicious vessels in real time — accessible to all participants via secure cloud interface.</p>
+        <p>“Protecting shipping lanes is protecting food security, energy supply, and economic sovereignty,” said Nigerian Navy Chief Vice Admiral Awwal Gambo.</p>
+        <p>The exercise concludes with a joint declaration on standardized protocols for maritime emergencies — a first for the Gulf of Guinea.</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Military Article 3 -->
+    <section id="article-military-3" class="section">
+      <div class="page-header">
+        <a href="#home" class="btn btn-outline" style="display:inline-block; margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <h1>UN Peacekeepers Receive New Mandate in Eastern DRC</h1>
+        <p><span class="category military">Military</span> • Nov 7, 2025</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1597315323631-6da8c6c3c85b?auto=format&fit=crop&w=1200&h=600&q=85" alt="Peacekeepers" style="width:100%; border-radius:12px; margin-bottom:24px;" />
+      <div class="card-content" style="max-width:800px; margin:0 auto;">
+        <p>The UN Security Council has unanimously approved a strengthened mandate for MONUSCO peacekeepers in eastern Democratic Republic of Congo — explicitly authorizing proactive protection of civilians and critical infrastructure.</p>
+        <p>Under Resolution 2739, peacekeepers may now escort humanitarian convoys, secure hydroelectric dams, and support mobile courts for conflict-related sexual violence — moving beyond static base defense.</p>
+        <p>The mandate includes a 12-month sunset clause, with quarterly reviews focused on measurable outcomes: displaced persons returning home, schools reopening, and reduced attacks on health workers.</p>
+        <p>Crucially, 60% of new rapid-response units will be composed of female peacekeepers — proven to increase community trust and access in sensitive areas.</p>
+        <p>“This isn’t escalation — it’s responsibility,” said UN Special Envoy Bintou Keita. “The people of North Kivu have waited too long for safety.”</p>
+        <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+      </div>
+    </section>
+
+    <!-- Existing Sections (About, Contact, Dashboard) remain unchanged -->
+    <section id="about" class="section">
+      <!-- ... your existing About content ... -->
+    </section>
+    <section id="contact" class="section">
+      <!-- ... your existing Contact content ... -->
+    </section>
+    <section id="dashboard" class="section">
+      <!-- ... your existing Dashboard content ... -->
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // ... existing auth & nav logic ...
+
+  // Update section navigation to support article pages
+  document.querySelectorAll('.nav-menu a, a[href^="#article-"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href').substring(1);
+      if (!document.getElementById(targetId)) return;
+
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+      // Remove active from all nav links
+      document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+
+      // Activate target
+      document.getElementById(targetId).classList.add('active-section');
+      // Highlight home if article page (optional: keep home active or not — we keep sidebar clean)
+      if (targetId === 'home') {
+        document.querySelector('.nav-menu a[href="#home"]').classList.add('active');
+      }
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ... rest of your JS (category tabs, auth) unchanged ...
+</script>

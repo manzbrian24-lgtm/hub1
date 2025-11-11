@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>makeit NEWShub</title>
+  <link rel="icon" type="/images.png" href="./mj.png">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #e8b11a;
+      --secondary: #34a8a2;
+      --dark: #232420;
+      --light: #3d3117;
+      --gray: #5f6368;
+      --border: #9ef888;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --sidebar-width: 260px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--dark);
+      background-color: #f5f7fa;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== AUTH PAGES (Login/Signup) ===== */
+    .auth-container {
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #d19f17, #34a853);
+    }
+
+    .auth-left {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      padding: 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .auth-left h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .auth-left p {
+      font-size: 1.1rem;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .auth-right {
+      flex: 1;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .auth-form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .auth-form h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .auth-form p.subtitle {
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #c7970e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(232, 177, 26, 0.08);
+    }
+
+    .switch-form {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--gray);
+    }
+
+    .switch-form a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ===== MAIN APP ===== */
+    #app {
+      display: none;
+      display: flex;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #fff;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;     
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      padding: 16px 0;
+    }
+
+    .nav-menu li {
+      margin-bottom: 8px;
+    }
+
+    .nav-menu a {
+      display: flex;
+      align-items: center;
+      padding: 14px 24px;
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      transition: all 0.3s;
+      gap: 12px;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      background-color: #e8f0fe;
+      color: var(--primary);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--gray);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 32px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .section.active-section {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+    }
+
+    /* Tab Navigation for News Categories */
+    .category-tabs {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .category-tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    .category-tab:hover {
+      background: #f1f3f4;
+    }
+
+    .category-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 28px;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .category {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .category.entertainment { background: #ffe58f; color: #d37b00; }
+    .category.africa { background: #ffd8a8; color: #e67700; }
+    .category.military { background: #b2f2bb; color: #1c7e22; }
+
+    .news-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .news-card p {
+      color: var(--gray);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Article Detail Pages */
+    .article-content img {
+      width: 100%;
+      border-radius: 12px;
+      margin: 24px 0;
+      box-shadow: var(--shadow);
+    }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #f9f9f9;
+      transform: translateX(-4px);
+    }
+
+    /* About / Contact / Dashboard */
+    .content-box,
+    .contact-container {
+      max-width: 800px;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .values-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .values-list li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.entertainment { background: #ffe58f; color: #d37b00; }
+    .badge.africa { background: #ffd8a8; color: #e67700; }
+    .badge.military { background: #b2f2bb; color: #1c7e22; }
+
+    .status {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .status.published { background: #d3f9d8; color: #1b7d43; }
+    .status.draft { background: #e7f5ff; color: #1c7ed6; }
+
+    .btn-icon {
+      background: #f1f3f5;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .btn-icon.danger { background: #ffe3e3; color: #c92a2a; }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-container { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .auth-container { flex-direction: column; }
+      .auth-left, .auth-right { padding: 20px; }
+      .sidebar { width: 70px; }
+      .sidebar-header h2 span,
+      .nav-menu a span:last-child { display: none; }
+      .nav-menu a { justify-content: center; padding: 16px 12px; }
+      .main-content { margin-left: 70px; padding: 16px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .category-tabs { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .auth-left h1 { font-size: 2rem; }
+      .page-header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body bgcolor="#ffffb">
+
+  <!-- ===== AUTH SECTION (Visible by default) ===== -->
+  <div id="auth" class="auth-container">
+    <div class="auth-left">
+      <h1><i class="fas fa-newspaper"></i> makeit NEWShub</h1>
+      <p>Your trusted source for unbiased, factual, and timely news — empowering informed citizens worldwide.</p>
+      <p>✅ Verified Sources &nbsp; ✅ No Ads &nbsp; ✅ Free Forever</p>
+    </div>
+    <div class="auth-right">
+      <!-- LOGIN FORM (Default) -->
+      <div id="login-form" class="auth-form">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to your makeit NEWShub account</p>
+        <form id="login">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn">Sign In</button>
+          <div class="switch-form">
+            Don’t have an account? <a href="#" id="show-signup">Sign Up</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- SIGNUP FORM (Hidden initially) -->
+      <div id="signup-form" class="auth-form" style="display: none;">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join makeit NEWShub in seconds</p>
+        <form id="signup">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" placeholder="manz brian" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="you@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="At least 8 characters" required />
+          </div>
+          <button type="submit" class="btn">Create Account</button>
+          <div class="switch-form">
+            Already have an account? <a href="#" id="show-login">Sign In</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP (Hidden until login) ===== -->
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-newspaper"></i> <span>makeit NEWShub</span></h2>
+      </div>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="#contact"><i class="fas fa-phone"></i> Contact Us</a></li>
+          <li id="admin-link" style="display: none;"><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</a></li>
+          <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <p>&copy; 2026 makeit NEWShub</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- HOME (News Page - Default) -->
+      <section id="home" class="section active-section">
+        <header class="page-header">
+          <h1>Top Stories</h1>
+          <p>Explore news by category</p>
+        </header>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="entertainment">🎭 Entertainment</button>
+          <button class="category-tab" data-category="africa">🌍 African Cities</button>
+          <button class="category-tab" data-category="military">⚔️ Military News</button>
+        </div>
+
+        <!-- ENTERTAINMENT NEWS -->
+        <div class="news-grid" id="entertainment-news">
+          <article class="news-card">
+            <img src="kk.jpg" alt="Movie Premiere" />
+            <div class="card-content">
+              <span class="category entertainment">Entertainment</span>
+              <h3>Hollywood Honors Legends at Global Film Awards</h3>
+              <p>Celebrities gather in LA for star-studded ceremony celebrating cinematic excellence...</p>
+              <a href="#article-entertainment-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="nn.webp" alt="Music Festival" />
+            <div class="card-content">
+              <span class="category entertainment">Entertainment</span>
+              <h3>Afrobeat Festival Draws 50,000 Fans in Lagos</h3>
+              <p>Burna Boy, Wizkid, and Tems headline historic 3-day celebration of African sound...</p>
+              <a href="#article-entertainment-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=600&h=400&q=80" alt="TV Show" />
+            <div class="card-content">
+              <span class="category entertainment">Entertainment</span>
+              <h3>“Sahara Nights” Breaks Streaming Records</h3>
+              <p>New pan-African drama series becomes most-watched show on GlobalTV this month...</p>
+              <a href="#article-entertainment-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- AFRICA NEWS -->
+        <div class="news-grid" id="africa-news" style="display: none;">
+          <article class="news-card">
+            <img src="mn.png" alt="Nairobi Skyline" />
+            <div class="card-content">
+              <span class="category africa">African Cities</span>
+              <h3>Nairobi Unveils Smart Traffic System</h3>
+              <p>AI-powered lights cut commute times by 30% in Kenya’s capital...</p>
+              <a href="#article-africa-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="kigali.png" alt="Kigali" />
+            <div class="card-content">  
+              <span class="category africa">African Cities</span>
+              <h3>Kigali Named Cleanest City in Africa — Again</h3>
+              <p>Rwanda’s capital wins 8th consecutive “Clean City” award for sustainability...</p>
+              <a href="#article-africa-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+              <video src />
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="cap.png" alt="Cape Town" />
+            <div class="card-content">
+              <span class="category africa">African Cities</span>
+              <h3>Cape Town Launches Green Energy Corridor</h3>
+              <p>Solar-powered buses and wind farms to power 40% of city by 2030...</p>
+              <a href="#article-africa-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- MILITARY NEWS -->
+        <div class="news-grid" id="military-news" style="display: none;">
+          <article class="news-card">
+            <img src="african union.webp" alt="Drone Tech" />
+            <div class="card-content">
+              <span class="category military">Military</span>
+              <h3>African Union Deploys Drone Surveillance in Sahel</h3>
+              <p>New initiative aims to combat extremism with real-time aerial intelligence...</p>
+              <a href="#article-military-1" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="sj.webp" alt="Naval Exercise" />
+            <div class="card-content">
+              <span class="category military">Military</span>
+              <h3>Joint Naval Exercise Begins Off West African Coast</h3>
+              <p>12 nations participate in maritime security drills to protect shipping lanes...</p>
+              <a href="#article-military-2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="pc.webp" alt="Peacekeepers" />
+            <div class="card-content">
+              <span class="category military">Military</span>
+              <h3>UN Peacekeepers Receive New Mandate in Eastern DRC</h3>
+              <p>Expanded role includes civilian protection and infrastructure support...</p>
+              <a href="#article-military-3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="app-footer">
+          <p>© 2025 makeit NEWShub • Verified. Trusted. Independent.</p>
+        </div>
+      </section>
+
+      <!-- ===== ARTICLE DETAIL PAGES ===== -->
+      <!-- Entertainment Article 1 -->
+      <section id="article-entertainment-1" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Hollywood Honors Legends at Global Film Awards</h1>
+          <p><span class="category entertainment">Entertainment</span> • Nov 5, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="he.webp" alt="Movie Premiere" />
+          <div class="card-content">
+            <p>The 78th Annual Global Film Awards lit up the Dolby Theatre in Los Angeles last night, honoring cinematic legends and breakthrough talents alike.</p>
+            <p>Meryl Streep received the Lifetime Achievement Award, calling for “truth in storytelling” in an emotionally resonant speech that brought the audience to its feet.</p>
+            <p>Best Picture went to <em>“Echoes of Silence”</em>, a poignant drama about post-war reconciliation in the Balkans — marking the first time an Eastern European production has won the top prize.</p>
+            <p>The ceremony also spotlighted sustainability efforts, with all red-carpet outfits made from recycled materials and carbon-neutral production practices.</p>
+            <p>“Tonight reminds us that film isn’t just entertainment — it’s a mirror, a healer, and a bridge,” said host Trevor Noah.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Entertainment Article 2 -->
+      <section id="article-entertainment-2" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Afrobeat Festival Draws 50,000 Fans in Lagos</h1>
+          <p><span class="category entertainment">Entertainment</span> • Nov 3, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="cvc.webp" alt="Music Festival" />
+          <div class="card-content">
+            <p>Lagos’ Tafawa Balewa Square transformed into a pulsating hub of rhythm and color as the 5th Annual Afrobeat Unity Festival kicked off — drawing over 50,000 fans from 32 countries.</p>
+            <p>Headliners Burna Boy, Wizkid, and Tems delivered electrifying back-to-back sets, culminating in an unprecedented 20-minute collaborative jam that fans are already calling “historic.”</p>
+            <p>The festival featured 4 stages, 80+ artists, and pop-up markets showcasing African fashion, tech startups, and culinary innovation — including the debut of plant-based suya stalls.</p>
+            <p>Organizers announced proceeds will fund music education programs in underserved communities across West Africa.</p>
+            <p>“Afrobeats is no longer just a genre — it’s a global movement rooted in joy, resilience, and identity,” said festival director Amina Diallo.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Entertainment Article 3 -->
+      <section id="article-entertainment-3" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>“Sahara Nights” Breaks Streaming Records</h1>
+          <p><span class="category entertainment">Entertainment</span> • Nov 7, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=600&h=400&q=80" alt="TV Show" />
+          <div class="card-content">
+            <p>GlobalTV’s original series <em>“Sahara Nights”</em> has shattered platform records, amassing 18 million views in its first 72 hours — the highest debut for any non-English show in the service’s history.</p>
+            <p>Set across Timbuktu, Marrakech, and Nouakchott, the 8-episode drama follows three women navigating love, tradition, and ambition in a rapidly changing North Africa. Filmed in Tamazight, Arabic, and French with subtitles in 27 languages.</p>
+            <p>Critics praise its “authentic storytelling and lush cinematography,” with <em>The Guardian</em> calling it “a masterclass in transnational narrative.”</p>
+            <p>Lead actress Fatima El-Maati (nominated for Best Actress at Cannes 2025) said: “This is not ‘exotic’ Africa — it’s real, complex, and ours.”</p>
+            <p>Season 2 has already been greenlit, with filming to begin in early 2026.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Africa Article 1 -->
+      <section id="article-africa-1" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Nairobi Unveils Smart Traffic System</h1>
+          <p><span class="category africa">African Cities</span> • Nov 4, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="mn.png" alt="Nairobi Skyline" />
+          <div class="card-content">
+            <p>Nairobi has launched Africa’s most advanced AI-powered traffic management system, reducing average commute times by 30% in its first week of operation.</p>
+            <p>Developed by Kenyan startup <strong>FlowTech</strong> in partnership with the Nairobi Metropolitan Services, the system uses real-time data from 1,200 sensors, CCTV feeds, and mobile GPS to dynamically adjust signal timings.</p>
+            <p>Drivers report smoother flow on key corridors like Mombasa Road and Waiyaki Way, with bus rapid transit (BRT) vehicles now getting priority at intersections.</p>
+            <p>The system also predicts congestion hotspots and alerts commuters via SMS and a new city app — available in English, Swahili, and Kikuyu.</p>
+            <p>“This isn’t just about speed — it’s about equity. Commuters spending 4 hours daily can now reclaim time with family,” said Transport CS Davis Chirchir.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Africa Article 2 -->
+      <section id="article-africa-2" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Kigali Named Cleanest City in Africa — Again</h1>
+          <p><span class="category africa">African Cities</span> • Nov 2, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="kigali.png" alt="Kigali" />
+          <div class="card-content">
+            <p>Rwanda’s capital, Kigali, has claimed its 8th consecutive title as Africa’s Cleanest City — a feat unmatched on the continent — in the annual <em>African Urban Sustainability Index</em>.</p>
+            <p>The recognition cites Kigali’s rigorous waste segregation policies, plastic ban enforcement, monthly community clean-up days (<em>Umuganda</em>), and investment in solar-powered public bins.</p>
+            <p>New initiatives include drone-based litter monitoring in informal settlements and a rewards app where residents earn mobile data for recycling.</p>
+            <p>Mayor Pudence Uwizeye noted: “Cleanliness is culture, not policy. It’s woven into our post-genocide rebirth — a daily act of dignity and hope.”</p>
+            <p>Visitors often remark on spotless streets, absence of open drains, and lush green medians — a stark contrast to many megacities.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Africa Article 3 -->
+      <section id="article-africa-3" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Cape Town Launches Green Energy Corridor</h1>
+          <p><span class="category africa">African Cities</span> • Nov 6, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="cap.png" alt="Cape Town" />
+          <div class="card-content">
+            <p>Cape Town has activated its ambitious Green Energy Corridor — a 45km stretch from the CBD to Khayelitsha powered entirely by renewable sources.</p>
+            <p>The corridor features:  
+            ✅ 120 electric buses with solar canopies at stops  
+            ✅ 3 wind-solar hybrid microgrids  
+            ✅ LED streetlights with motion sensors  
+            ✅ EV charging stations every 2km</p>
+            <p>The project, funded by the Green Climate Fund and local green bonds, aims to cut 22,000 tons of CO₂ annually and create 1,200 green jobs.</p>
+            <p>“This proves sustainability and inclusion go hand-in-hand,” said Mayor Geordin Hill-Lewis. “No community is left behind.”</p>
+            <p>By 2030, 40% of Cape Town’s municipal operations will run on renewables — up from 12% in 2024.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Military Article 1 -->
+      <section id="article-military-1" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>African Union Deploys Drone Surveillance in Sahel</h1>
+          <p><span class="category military">Military</span> • Nov 5, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="dx.webp" alt="Drone Tech" />
+          <div class="card-content">
+            <p>The African Union has launched <strong>Operation Sentinel Eye</strong> — a continent-led drone surveillance initiative across Mali, Burkina Faso, and Niger to counter extremist threats.</p>
+            <p>Equipped with long-range, solar-powered UAVs capable of 72-hour flights, the system provides real-time intelligence to joint task forces — reducing response time from hours to minutes.</p>
+            <p>Data is processed locally in Bamako and Ouagadougou to ensure sovereignty and prevent foreign overreach. All imagery undergoes strict civilian-protection review.</p>
+            <p>The AU emphasized this is a <em>non-combat</em> mission: “Our goal is prevention, not escalation — protecting lives, markets, and schools,” said Peace & Security Commissioner Bankole Adeoye.</p>
+            <p>Local communities participate via anonymous tip lines integrated into the drone command network — fostering trust and shared security.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Military Article 2 -->
+      <section id="article-military-2" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>Joint Naval Exercise Begins Off West African Coast</h1>
+          <p><span class="category military">Military</span> • Nov 6, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="https://images.unsplash.com/photo-1527515637371-0a34e6d72f3c?auto=format&fit=crop&w=1200&h=600&q=85" alt="Naval Exercise" />
+          <div class="card-content">
+            <p>Twelve nations — including Nigeria, Ghana, Senegal, the US, France, and Brazil — have commenced <em>Exercise Ocean Shield 2025</em>, the largest maritime security drill in West African history.</p>
+            <p>Over 30 vessels and 2,500 personnel are participating in anti-piracy, search-and-rescue, and illegal fishing interdiction scenarios across 500,000 sq km of Atlantic waters.</p>
+            <p>A key innovation: an AI-powered “Fusion Center” in Dakar fuses radar, satellite, and AIS data to track suspicious vessels in real time — accessible to all participants via secure cloud interface.</p>
+            <p>“Protecting shipping lanes is protecting food security, energy supply, and economic sovereignty,” said Nigerian Navy Chief Vice Admiral Awwal Gambo.</p>
+            <p>The exercise concludes with a joint declaration on standardized protocols for maritime emergencies — a first for the Gulf of Guinea.</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Military Article 3 -->
+      <section id="article-military-3" class="section">
+        <a href="#home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>UN Peacekeepers Receive New Mandate in Eastern DRC</h1>
+          <p><span class="category military">Military</span> • Nov 7, 2025</p>
+        </div>
+        <div class="article-content">
+          <img src="https://images.unsplash.com/photo-1597315323631-6da8c6c3c85b?auto=format&fit=crop&w=1200&h=600&q=85" alt="Peacekeepers" />
+          <div class="card-content">
+            <p>The UN Security Council has unanimously approved a strengthened mandate for MONUSCO peacekeepers in eastern Democratic Republic of Congo — explicitly authorizing proactive protection of civilians and critical infrastructure.</p>
+            <p>Under Resolution 2739, peacekeepers may now escort humanitarian convoys, secure hydroelectric dams, and support mobile courts for conflict-related sexual violence — moving beyond static base defense.</p>
+            <p>The mandate includes a 12-month sunset clause, with quarterly reviews focused on measurable outcomes: displaced persons returning home, schools reopening, and reduced attacks on health workers.</p>
+            <p>Crucially, 60% of new rapid-response units will be composed of female peacekeepers — proven to increase community trust and access in sensitive areas.</p>
+            <p>“This isn’t escalation — it’s responsibility,” said UN Special Envoy Bintou Keita. “The people of North Kivu have waited too long for safety.”</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="about" class="section">
+        <header class="page-header">
+          <h1>About Us</h1>
+        </header>
+        <div class="content-box">
+          <p><strong>makeit NEWShub</strong> was founded in 2007 with a mission: deliver accurate, unbiased, and timely news to everyone — free of clickbait and misinformation.</p>
+          <p>Our team of veteran journalists and digital specialists work around the clock to verify sources, uphold ethics, and serve the public interest.</p>
+          <h3>Our Values</h3>
+          <ul class="values-list">
+            <li><i class="fas fa-check-circle"></i> Truth & Accuracy</li>
+            <li><i class="fas fa-check-circle"></i> Independence</li>
+            <li><i class="fas fa-check-circle"></i> Accountability</li>
+            <li><i class="fas fa-check-circle"></i> Fairness</li>
+          </ul>
+        </div>
+      </section>
+
+      
+      <section id="contact" class="section">
+        <header class="page-header">
+          <h1>Contact Us</h1>
+          <p>Have a tip, question, or feedback? We’d love to hear from you.</p>
+        </header>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p><i class="fas fa-envelope"></i> makeit@newshub.example</p>
+            <p><i class="fas fa-phone"></i> +250 783 364 210</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Your Name" required />
+            </div>  
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="makeit@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="Your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </section>
+
+      
+<section id="dashboard" class="section">
+  <header class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage users, articles, and site performance.</p>
+  </header>
+
+  
+  <div class="news-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px;">
+    <div class="news-card" style="text-align: center; padding: 20px;">
+      <h3><i class="fas fa-file-alt"></i> <span id="stat-articles">0</span></h3>
+      <p>Published Articles</p>
+    </div>
+    <div class="news-card" style="text-align: center; padding: 20px;">
+      <h3><i class="fas fa-user"></i> <span id="stat-admins">0</span></h3>
+      <p>Admin Users</p>
+    </div>
+    <div class="news-card" style="text-align: center; padding: 20px;">
+      <h3><i class="fas fa-users"></i> <span id="stat-users">0</span></h3>
+      <p>Total Users</p>
+    </div>
+    <div class="news-card" style="text-align: center; padding: 20px;">
+      <h3><i class="fas fa-clock"></i> <span id="stat-last-login">—</span></h3>
+      <p>Last Login</p>
+    </div>
+  </div>
+
+  
+  <h2>Manage Articles</h2>
+  <button class="btn" style="margin: 16px 0;" onclick="showAddArticleForm()">+ Add New Article</button>
+
+  <div style="overflow-x: auto; background: white; border-radius: 12px; box-shadow: var(--shadow);">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #f5f7fa;">
+          <th style="padding: 16px; text-align: left;">Title</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="articles-table-body">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="app-footer">
+    <p>⚠️ Admin access only. Handle with care.</p>
+  </div>
+</section>
+
+     
+     
+
+  <!-- ===== SCRIPTS ===== -->
+  <script> 
+  function handleAuthSuccess() {
+  document.getElementById('auth').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  // Show admin link if user is admin
+  const adminLink = document.getElementById('admin-link');
+  if (DB.currentUser && DB.currentUser.role === 'admin') {
+    adminLink.style.display = 'block';
+  } else {
+    adminLink.style.display = 'none';
+  }
+
+  showSection('home');
+}
+
+
+    function showSection(id) {
+  // Block non-admins from accessing dashboard
+  if (id === 'dashboard') {
+    if (!DB.currentUser || DB.currentUser.role !== 'admin') {
+      alert('⛔ Access denied. Admins only.');
+      return showSection('home');
+    }
+  }
+
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+  document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active-section');
+  
+  const activeLink = document.querySelector(`.nav-menu a[href="#${id}"]`);
+  if (activeLink) activeLink.classList.add('active');
+  else document.querySelector('.nav-menu a[href="#home"]').classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Render dashboard if needed
+  if (id === 'dashboard') {
+    renderDashboard();
+  }
+
+  // Inject user articles (if on home)
+  if (id === 'home') {
+    injectArticlesIntoHome();
+  }
+}
+
+    function renderDashboard() {
+  // Stats
+  const pubCount = DB.articles.filter(a => a.status === 'published').length;
+  const adminCount = DB.users.filter(u => u.role === 'admin').length;
+  const userCount = DB.users.length;
+  const lastLogin = localStorage.getItem('lastLogin') || '—';
+
+  document.getElementById('stat-articles').textContent = pubCount;
+  document.getElementById('stat-admins').textContent = adminCount;
+  document.getElementById('stat-users').textContent = userCount;
+  document.getElementById('stat-last-login').textContent = lastLogin === '—' ? '—' : new Date(lastLogin).toLocaleString();
+
+  // Render articles table
+  const tbody = document.getElementById('articles-table-body');
+  if (!tbody) return;
+
+  if (DB.articles.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="padding:24px;text-align:center;color:var(--gray);">
+          📝 No articles yet.<br>
+          <button class="btn" style="margin-top:12px;" onclick="showAddArticleForm()">Add First Article</button>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  const rows = DB.articles.map(art => `
+    <tr style="border-bottom:1px solid #eee;">
+      <td style="padding:16px; max-width:250px; overflow:hidden; text-overflow:ellipsis;">${art.title}</td>
+      <td><span class="badge ${art.category}">${art.category}</span></td>
+      <td>${art.date || '—'}</td>
+      <td><span class="status ${art.status}">${art.status}</span></td>
+      <td>
+        <button class="btn-icon" title="Edit" onclick="editArticle(${art.id})"><i class="fas fa-edit"></i></button>
+        <button class="btn-icon danger" title="Delete" onclick="deleteArticle(${art.id})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+
+  tbody.innerHTML = rows;
+}
+
+    // Inside login handler (after finding user):
+if (user) {
+  DB.currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
+  saveDB();
+  localStorage.setItem('lastLogin', new Date().toISOString()); // 👈 add this
+  handleAuthSuccess();
+}
+
+// ===== LOGOUT HANDLER =====
+document.getElementById('logout-btn')?.addEventListener('click', function(e) {
+  e.preventDefault();
+  if (confirm('Are you sure you want to log out?')) {
+    // Clear current user
+    DB.currentUser = null;
+    saveDB();
+    // Hide app, show auth
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('auth').style.display = 'flex';
+    // Reset to login form
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('signup-form').style.display = 'none';
+    // Optional: clear form fields
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+  }
+});
+
+   
+  // ===== SIMULATED BACKEND (localStorage only) =====
+  const DB = {
+    users: JSON.parse(localStorage.getItem('users') || '[]'),
+    articles: JSON.parse(localStorage.getItem('articles') || '[]'),
+    currentUser: JSON.parse(localStorage.getItem('currentUser') || 'null')
+  };
+
+  function saveDB() {
+    localStorage.setItem('users', JSON.stringify(DB.users));
+    localStorage.setItem('articles', JSON.stringify(DB.articles));
+    localStorage.setItem('currentUser', JSON.stringify(DB.currentUser));
+  }
+
+  // Initialize with default admin if first run
+  if (DB.users.length === 0) {
+    DB.users.push({
+      id: 1,
+      name: "Admin",
+      email: "admin@gmail.com",
+      password: "Admin123",
+      role: "admin"
+    });
+    saveDB();
+  }
+
+  // ===== AUTH HANDLERS =====
+  document.getElementById('show-signup').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('signup-form').style.display = 'block';
+  });
+  document.getElementById('show-login').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+  });
+
+  document.getElementById('login').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+
+    const user = DB.users.find(u => u.email === email && u.password === password);
+    if (user) {
+      DB.currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
+      saveDB();
+      handleAuthSuccess();
+    } else {
+      alert('❌ Invalid email or password.');
+    }
+  });
+
+  document.getElementById('signup').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('signup-name').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+
+    if (DB.users.some(u => u.email === email)) {
+      return alert('❌ Email already registered.');
+    }
+
+    const newUser = {
+      id: DB.users.length + 1,
+      name,
+      email,
+      password, 
+      role: "user"
+    };
+
+    DB.users.push(newUser);
+    DB.currentUser = { id: newUser.id, name, email, role: "user" };
+    saveDB();
+    handleAuthSuccess();
+  });
+
+  function handleAuthSuccess() {
+    document.getElementById('auth').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    showSection('home');
+  }
+
+  // ===== SECTION NAVIGATION =====
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active-section');
+    
+    const activeLink = document.querySelector(`.nav-menu a[href="#${id}"]`);
+    if (activeLink) activeLink.classList.add('active');
+    else document.querySelector('.nav-menu a[href="#home"]').classList.add('active');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Auto-render dashboard if needed
+    if (id === 'dashboard' && DB.currentUser) {
+      renderDashboard();
+    }
+    // Inject user-added articles into homepage
+    if (id === 'home') {
+      injectArticlesIntoHome();
+    }
+  }
+
+  // Bind navigation
+  document.querySelectorAll('.nav-menu a, a[href^="#article-"], a[href="#home"], .back-btn, .btn-outline i.fa-home').forEach(link => {
+    link.addEventListener('click', function(e) {
+      if (this.tagName === 'A') {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          showSection(href.substring(1));
+        }
+      }
+    });
+  });
+
+  // Category tabs
+  document.querySelectorAll('.category-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.news-grid').forEach(g => g.style.display = 'none');
+      this.classList.add('active');
+      const cat = this.getAttribute('data-category');
+      document.getElementById(`${cat}-news`).style.display = 'grid';
+    });
+  });
+
+  // Contact form
+  document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('✅ Message sent! (Simulated)');
+    this.reset();
+  });
+
+  // ===== DASHBOARD: RENDER & CRUD =====
+  function renderDashboard() {
+    // Update stats
+    const pubCount = DB.articles.filter(a => a.status === 'published').length;
+    const adminCount = DB.users.filter(u => u.role === 'admin').length;
+    document.querySelector('.stat-card:nth-child(1) h3').innerHTML = `<i class="fas fa-file-alt"></i> ${pubCount}`;
+    document.querySelector('.stat-card:nth-child(2) h3').innerHTML = `<i class="fas fa-user"></i> ${adminCount}`;
+
+    // Render articles table
+    const tbody = document.querySelector('#dashboard table tbody');
+    if (!tbody) return;
+
+    const rows = DB.articles.map(art => `
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:16px;">${art.title.length > 30 ? art.title.substring(0,27)+'…' : art.title}</td>
+        <td><span class="badge ${art.category}">${art.category}</span></td>
+        <td>${art.date}</td>
+        <td><span class="status ${art.status}">${art.status}</span></td>
+        <td>
+          <button class="btn-icon" onclick="editArticle(${art.id})"><i class="fas fa-edit"></i></button>
+          <button class="btn-icon danger" onclick="deleteArticle(${art.id})"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+
+    tbody.innerHTML = rows || `
+      <tr>
+        <td colspan="5" style="padding:24px;text-align:center;color:var(--gray);">
+          📝 No articles yet.<br>
+          <button class="btn" style="margin-top:12px;" onclick="showAddArticleForm()">Add First Article</button>
+        </td>
+      </tr>
+    `;
+
+    // Bind Add button
+    const addBtn = document.querySelector('#dashboard .btn');
+    if (addBtn && !addBtn.onclick) {
+      addBtn.onclick = showAddArticleForm;
+    }
+  }
+
+  // ===== ARTICLE MANAGEMENT =====
+  window.editArticle = function(id) {
+    const art = DB.articles.find(a => a.id === id);
+    if (!art) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'edit-modal';
+    modal.innerHTML = `
+      <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;">
+        <div style="background:white;padding:24px;border-radius:12px;width:90%;max-width:600px;max-height:80vh;overflow:auto;">
+          <h2>Edit Article</h2>
+          <form id="edit-form" style="margin-top:16px;">
+            <div class="form-group"><label>Title</label><input type="text" id="e-title" value="${art.title}" required /></div>
+            <div class="form-group"><label>Category</label>
+            <select id="e-category">
+              <option value="entertainment" ${art.category === 'entertainment' ? 'selected' : ''}>Entertainment</option>
+              <option value="africa" ${art.category === 'africa' ? 'selected' : ''}>African Cities</option>
+              <option value="military" ${art.category === 'military' ? 'selected' : ''}>Military</span></option>
+       
+            </select></div>
+            <div class="form-group"><label>Excerpt</label><textarea id="e-excerpt" rows="2">${art.excerpt || ''}</textarea></div>
+            <div class="form-group"><label>Content (HTML)</label><textarea id="e-content" rows="4">${art.content || ''}</textarea></div>
+            <div class="form-group"><label>Image URL</label><input type="text" id="e-image" value="${art.image || ''}" placeholder="https://example.com/image.jpg" /></div>
+            <div class="form-group"><label>Status</label>
+            <select id="e-status">
+              <option value="published" ${art.status === 'published' ? 'selected' : ''}>Published</option>
+              <option value="draft" ${art.status === 'draft' ? 'selected' : ''}>Draft</option>
+            </select></div>
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn">Update</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('edit-modal').remove()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('edit-form').onsubmit = function(e) {
+      e.preventDefault();
+      art.title = document.getElementById('e-title').value;
+      art.category = document.getElementById('e-category').value;
+      art.excerpt = document.getElementById('e-excerpt').value;
+      art.content = document.getElementById('e-content').value;
+      art.image = document.getElementById('e-image').value || 'https://via.placeholder.com/600x400?text=No+Image';
+      art.status = document.getElementById('e-status').value;
+      saveDB();
+      renderDashboard();
+      document.getElementById('edit-modal').remove();
+      injectArticlesIntoHome();
+      alert('✅ Article updated!');
+    };
+  };
+
+  window.deleteArticle = function(id) {
+    if (!confirm('⚠️ Delete this article?')) return;
+    DB.articles = DB.articles.filter(a => a.id !== id);
+    saveDB();
+    renderDashboard();
+    injectArticlesIntoHome();
+    alert('🗑️ Deleted.');
+  };
+
+  window.showAddArticleForm = function() {
+    const modal = document.createElement('div');
+    modal.id = 'add-modal';
+    modal.innerHTML = `
+      <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;">
+        <div style="background:white;padding:24px;border-radius:12px;width:90%;max-width:600px;max-height:80vh;overflow:auto;">
+          <h2>Add New Article</h2>
+          <form id="add-form" style="margin-top:16px;">
+            <div class="form-group"><label>Title</label><input type="text" id="a-title" required /></div>
+            <div class="form-group"><label>Category</label>
+            <select id="a-category">
+              <option value="entertainment">Entertainment</option>
+              <option value="africa">African Cities</option>
+              <option value="military">Military</option>
+            </select></div>
+            <div class="form-group"><label>Excerpt</label><textarea id="a-excerpt" rows="2" required></textarea></div>
+            <div class="form-group"><label>Content (HTML)</label><textarea id="a-content" rows="4" required></textarea></div>
+            <div class="form-group"><label>Image URL</label><input type="text" id="a-image" placeholder="https://example.com/image.jpg" /></div>
+            <div class="form-group"><label>Status</label>
+            <select id="a-status">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select></div>
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn">Save Article</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('add-modal').remove()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('add-form').onsubmit = function(e) {
+      e.preventDefault();
+      const newArt = {
+        id: DB.articles.length ? Math.max(...DB.articles.map(a => a.id)) + 1 : 1,
+        title: document.getElementById('a-title').value,
+        category: document.getElementById('a-category').value,
+        excerpt: document.getElementById('a-excerpt').value,
+        content: document.getElementById('a-content').value,
+        image: document.getElementById('a-image').value || 'https://via.placeholder.com/600x400?text=No+Image',
+        status: document.getElementById('a-status').value,
+        date: new Date().toISOString().split('T')[0]
+      };
+      DB.articles.push(newArt);
+      saveDB();
+      renderDashboard();
+      injectArticlesIntoHome();
+      document.getElementById('add-modal').remove();
+      alert('✅ Article added!');
+    };
+  };
+
+  // ===== INJECT USER ARTICLES INTO HOME NEWS GRID =====
+  function injectArticlesIntoHome() {
+    const categories = ['entertainment', 'africa', 'military'];
+    categories.forEach(cat => {
+      const grid = document.getElementById(`${cat}-news`);
+      if (!grid) return;
+
+      // Get published user-added articles in this category
+      const userArticles = DB.articles.filter(a => 
+        a.category === cat && a.status === 'published'
+      );
+
+      if (userArticles.length === 0) return;
+
+      // Prepend user articles to existing ones
+      const articleHTML = userArticles.map(art => `
+        <article class="news-card">
+          <img src="${art.image}" alt="${art.title}" onerror="this.src='https://via.placeholder.com/600x400?text=Image'">
+          <div class="card-content">
+            <span class="category ${art.category}">${cat === 'entertainment' ? 'Entertainment' : cat === 'africa' ? 'African Cities' : 'Military'}</span>
+            <h3>${art.title}</h3>
+            <p>${art.excerpt || (art.content.length > 100 ? art.content.substring(0,100)+'…' : art.content)}</p>
+            <a href="#article-${art.id}" class="read-more" onclick="loadArticle(${art.id})">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      `).join('');
+
+      grid.insertAdjacentHTML('afterbegin', articleHTML);
+    });
+  }
+
+  // Dynamic article loader for user-added content
+  window.loadArticle = function(id) {
+    const art = DB.articles.find(a => a.id === id);
+    if (!art) return;
+
+    const secId = `article-${id}`;
+    let section = document.getElementById(secId);
+    if (!section) {
+      section = document.createElement('section');
+      section.id = secId;
+      section.className = 'section';
+      section.innerHTML = `
+        <a href="#home" class="back-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        <div class="page-header">
+          <h1>${art.title}</h1>
+          <p><span class="category ${art.category}">${art.category === 'entertainment' ? 'Entertainment' : art.category === 'africa' ? 'African Cities' : 'Military'}</span> • ${art.date}</p>
+        </div>
+        <div class="article-content">
+          <img src="${art.image}" alt="${art.title}" style="width:100%;border-radius:12px;margin:24px 0;box-shadow:var(--shadow);" onerror="this.style.display='none'">
+          <div class="card-content">
+            <p>${art.content.replace(/\n/g, '<br>')}</p>
+            <a href="#home" class="btn btn-outline" style="margin-top:20px;" onclick="showSection('home')"><i class="fas fa-home"></i> Return to News</a>
+          </div>
+        </div>
+      `;
+      document.querySelector('main').appendChild(section);
+    }
+    showSection(secId);
+  };
+
+  // ===== INITIALIZE =====
+  window.addEventListener('load', () => {
+    const hash = window.location.hash.substring(1);
+    if (DB.currentUser) {
+      document.getElementById('auth').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      showSection(hash || 'home');
+    } else if (hash) {
+      showSection(hash);
+    }
+  });
+
+  </script>
+</body>
+</html>
